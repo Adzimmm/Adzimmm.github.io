@@ -1,5 +1,5 @@
 // Chibi pet that replaces the chat button (300-frame pack: 6 actions x 50 frames, 512x512 cells, 10 x 5 sheets),
-// shown at a fixed 120 x 120 px on every screen, each whole cell scaled down smoothly (never cropped or stretched).
+// shown at 120 x 120 px (80 x 80 px on phones, 700 px wide or less), each whole cell scaled down smoothly (never cropped or stretched).
 // - Tap: open the chat. Drag (mouse or touch): drag_panic.
 // - Left alone: idle breathing, walks left and right, a macho wink now and then.
 // - prefers-reduced-motion: stands still on its first idle frame (still draggable and tappable).
@@ -17,7 +17,8 @@
     drag_panic: { frames: 50, fps: 16 },
     macho_blink: { frames: 50, fps: 16 },
   };
-  const SIZE = 120; // fixed on desktop and mobile
+  const sizeFor = () => (window.innerWidth <= 700 ? 80 : 120); // smaller on phones
+  let SIZE = sizeFor();
   const STORE = 'adz:pet';
   const root = document.documentElement;
   const still = () => root.dataset.motion === 'off' || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,13 +35,16 @@
   sprite.className = 'pet-sprite';
   sprite.setAttribute('aria-hidden', 'true');
   const DPR = Math.min(2, window.devicePixelRatio || 1);
-  sprite.width = Math.round(SIZE * DPR);
-  sprite.height = Math.round(SIZE * DPR);
   const ctx = sprite.getContext('2d');
   pet.append(sprite);
-  pet.style.setProperty('--pet', `${SIZE}px`);
-  pet.style.setProperty('--pet-w', `${SIZE}px`);
-  pet.style.setProperty('--pet-h', `${SIZE}px`);
+  function applySize() {
+    sprite.width = Math.round(SIZE * DPR);
+    sprite.height = Math.round(SIZE * DPR);
+    pet.style.setProperty('--pet', `${SIZE}px`);
+    pet.style.setProperty('--pet-w', `${SIZE}px`);
+    pet.style.setProperty('--pet-h', `${SIZE}px`);
+  }
+  applySize();
 
   /* ---------- Sheets: idle first, walks after load, the rest when first needed ---------- */
   const sheets = {};
@@ -191,7 +195,11 @@
     if (pet.dataset.justDragged) return;
     if (window.PortfolioChat) window.PortfolioChat.open();
   });
-  window.addEventListener('resize', () => { clamp(); place(); });
+  window.addEventListener('resize', () => {
+    const next = sizeFor();
+    if (next !== SIZE) { SIZE = next; applySize(); frameShown = -1; render(performance.now()); }
+    clamp(); place();
+  });
 
   /* ---------- Debug panel (?petdebug): preview each animation, scrub the 50 frames ---------- */
   function makeDebug() {
