@@ -40,6 +40,8 @@
     if (isPlain(remote.resume)) window.RESUME = remote.resume;
     if (isPlain(remote.preview)) window.PREVIEW = remote.preview;
     start();
+    // Content is rendered; the loading screen fades out once the rest of the page (images, fonts) has loaded too
+    if (window.hideLoader) window.hideLoader();
   });
 
   function start() {

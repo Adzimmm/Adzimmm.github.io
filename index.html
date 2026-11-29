@@ -9,15 +9,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:ital,wght@0,400;0,600;0,700;1,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=dc1a9249dc">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=dc1a9249dc">
-  <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png?v=dc1a9249dc">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=dc1a9249dc">
+  <link rel="stylesheet" href="style.css?v=1d098db6cd">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=1d098db6cd">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png?v=1d098db6cd">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=1d098db6cd">
   <!-- Link preview (WhatsApp, LinkedIn, X) -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Adzim's Portfolio">
   <meta property="og:description" content="UUM Multimedia student: logos, branding, social media, print and UI/UX.">
-  <meta property="og:image" content="https://adzimmm.github.io/assets/og-image.png?v=dc1a9249dc">
+  <meta property="og:image" content="https://adzimmm.github.io/assets/og-image.png?v=1d098db6cd">
   <meta property="og:url" content="https://adzimmm.github.io/">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -38,8 +38,8 @@
   }
   </script>
   <meta name="twitter:card" content="summary_large_image">
-  <script src="supabase-config.js?v=dc1a9249dc"></script>
-  <script src="site-data.js?v=dc1a9249dc"></script>
+  <script src="supabase-config.js?v=1d098db6cd"></script>
+  <script src="site-data.js?v=1d098db6cd"></script>
   <script>
     /* Before first paint: motion follows the OS reduced-motion setting; the theme is the visitor's own choice,
        else the default set in the admin (site.theme.mode); accent colours come from site.theme too. */
@@ -68,6 +68,45 @@
   </script>
 </head>
 <body>
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <div class="loader-in">
+      <p class="loader-word" aria-hidden="true"><span style="--i:0">a</span><span style="--i:1">d</span><span style="--i:2">z</span><span style="--i:3">i</span><span style="--i:4">m</span><span class="loader-muted" style="--i:5">.</span><span class="loader-muted" style="--i:6">p</span><span class="loader-muted" style="--i:7">o</span><span class="loader-muted" style="--i:8">r</span><span class="loader-muted" style="--i:9">t</span><span class="loader-muted" style="--i:10">f</span><span class="loader-muted" style="--i:11">o</span><span class="loader-muted" style="--i:12">l</span><span class="loader-muted" style="--i:13">i</span><span class="loader-muted" style="--i:14">o</span></p>
+      <span class="loader-bar" aria-hidden="true"><i></i></span>
+      <span class="visually-hidden-loader">Loading</span>
+    </div>
+  </div>
+  <script>
+    /* Loading screen: stays until everything has loaded (content from app.js + the window load event: images, fonts,
+       scripts), then fades out. The bar follows the images loaded so far. It always goes away after 15 s. */
+    (function () {
+      var root = document.documentElement, el = document.getElementById('loader'), t0 = Date.now(), done = false;
+      var appReady = false, pageLoaded = false;
+      root.classList.add('is-loading');
+      function set(p) { if (!done) el.style.setProperty('--p', p); }
+      var poll = setInterval(function () {
+        var imgs = document.images, n = 0;
+        for (var i = 0; i < imgs.length; i++) if (imgs[i].complete || imgs[i].loading === 'lazy') n++;
+        set(.15 + .8 * (imgs.length ? n / imgs.length : 0) * (appReady ? 1 : .6));
+      }, 150);
+      function hide() {
+        if (done) return;
+        set(1);
+        done = true;
+        clearInterval(poll);
+        var off = root.dataset.motion === 'off';
+        setTimeout(function () {
+          el.classList.add('is-done');
+          root.classList.remove('is-loading');
+          setTimeout(function () { el.remove(); }, off ? 50 : 800);
+        }, off ? 0 : Math.max(350, 1000 - (Date.now() - t0)));
+      }
+      function check() { if (appReady && pageLoaded) hide(); }
+      window.hideLoader = function () { appReady = true; check(); };
+      if (document.readyState === 'complete') pageLoaded = true;
+      else window.addEventListener('load', function () { pageLoaded = true; check(); });
+      setTimeout(hide, 15000);
+    })();
+  </script>
   <div class="base-background" aria-hidden="true"><div class="base-background-mask"></div></div>
   <a class="skip" href="#work">Skip to projects</a>
   <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress-bar"></span></div>
@@ -272,14 +311,14 @@
     <div class="resume-pages" id="resume-sheet"></div>
   </dialog>
 
-  <script src="portfolio-data.js?v=dc1a9249dc"></script>
-  <script src="resume-data.js?v=dc1a9249dc"></script>
-  <script src="backdrop.js?v=dc1a9249dc"></script>
-  <script src="socials.js?v=dc1a9249dc"></script>
-  <script src="chat.js?v=dc1a9249dc"></script>
-  <script src="project-view.js?v=dc1a9249dc"></script>
-  <script src="app.js?v=dc1a9249dc"></script>
-  <script src="pet.js?v=dc1a9249dc"></script>
-  <script src="visit.js?v=dc1a9249dc"></script>
+  <script src="portfolio-data.js?v=1d098db6cd"></script>
+  <script src="resume-data.js?v=1d098db6cd"></script>
+  <script src="backdrop.js?v=1d098db6cd"></script>
+  <script src="socials.js?v=1d098db6cd"></script>
+  <script src="chat.js?v=1d098db6cd"></script>
+  <script src="project-view.js?v=1d098db6cd"></script>
+  <script src="app.js?v=1d098db6cd"></script>
+  <script src="pet.js?v=1d098db6cd"></script>
+  <script src="visit.js?v=1d098db6cd"></script>
 </body>
 </html>

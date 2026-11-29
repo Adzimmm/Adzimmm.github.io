@@ -1704,3 +1704,25 @@ html.pv-open .pet{opacity:0;pointer-events:none}
 /* Mobile: the About pill waits 110vw off screen before it is dragged in; clip it so the page never gets wider than the phone */
 .about-hero{overflow-x:clip;overflow-clip-margin:24px}
 html{overflow-x:clip}
+
+/* ---------- Loading screen (index.html #loader): letters rise in, the bar fills as everything loads, then it fades out ---------- */
+.loader{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:var(--bg);color:var(--text);
+  transition:opacity .7s ease,visibility 0s .7s}
+.loader.is-done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-in{display:grid;justify-items:center;gap:18px;transition:transform .7s ease}
+.loader.is-done .loader-in{transform:scale(.97)}
+.loader-word{display:flex;margin:0;font:800 clamp(28px,6vw,46px)/1 var(--font-display);letter-spacing:-.03em;overflow:hidden;padding:.1em 0}
+.loader-word span{display:inline-block;animation:loader-rise .7s cubic-bezier(.22,1,.36,1) both,loader-wave 2.4s ease-in-out infinite;
+  animation-delay:calc(var(--i) * 45ms),calc(.9s + var(--i) * 70ms)}
+.loader-word .loader-muted{color:var(--text-muted);font-weight:600}
+.loader-bar{position:relative;width:min(220px,60vw);height:3px;overflow:hidden;border-radius:3px;background:var(--line-strong)}
+.loader-bar i{position:absolute;inset:0;border-radius:inherit;background:var(--accent);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.loader-bar::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,color-mix(in srgb,#fff 45%,transparent),transparent);transform:translateX(-100%);animation:loader-shine 1.4s ease-in-out infinite}
+.visually-hidden-loader{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@keyframes loader-rise{from{transform:translateY(110%);opacity:0}to{transform:none;opacity:1}}
+@keyframes loader-wave{0%,60%,100%{transform:none}30%{transform:translateY(-6px)}}
+@keyframes loader-shine{to{transform:translateX(100%)}}
+html.is-loading{overflow:hidden}
+html.is-loading .hero-copy>*{animation-play-state:paused}
+html.is-loading .pet{opacity:0}
+[data-motion="off"] .loader,[data-motion="off"] .loader *{animation:none!important;transition:none!important}
