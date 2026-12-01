@@ -693,12 +693,45 @@ function logoGallery(onPick) {
     const size = await imgSize(url);
     onPick({ url, ...size });
   };
-  const tile = (url, label) => h('button', { type: 'button', title: label || '', onclick: () => choose(url) },
-    h('img', { src: asset(url), alt: label || '', loading: 'lazy' }));
+  // Right-click (long press on phones): a small menu with Delete. Logos in use cannot be deleted here,
+  // since their rows would lose the image; a stored logo is deleted in all three sizes.
+  let menu = null;
+  const closeMenu = () => { if (menu) { menu.remove(); menu = null; } };
+  const openMenu = (e, btn, url, path) => {
+    e.preventDefault();
+    closeMenu();
+    const del = h('button', { type: 'button', class: 'danger', disabled: !path, onclick: async () => {
+      closeMenu();
+      const yes = await ask({ title: 'Delete this logo?', text: 'It is removed from Storage for good (all three sizes). This cannot be undone.', ok: 'Delete', danger: true });
+      if (!yes) return;
+      try {
+        const base = path.replace(/-display\.webp$/, '');
+        const { error } = await sb.storage.from(BUCKET).remove(['full', 'display', 'thumb'].map(n => `${base}-${n}.webp`));
+        if (error) throw new Error(error.message);
+        const grid = btn.parentElement;
+        btn.remove();
+        if (grid && !grid.children.length) grid.replaceWith(h('p', { class: 'muted' }, 'Nothing else uploaded.'));
+        toast('Logo deleted.');
+      } catch (err) { toast(err.message, true); }
+    } }, ico('trash'), 'Delete');
+    menu = h('div', { class: 'ctx-menu', role: 'menu' }, del, path ? null : h('small', {}, 'In use. Remove it from its row first.'));
+    dlg.append(menu);
+    const r = menu.getBoundingClientRect();
+    menu.style.left = `${Math.min(e.clientX, innerWidth - r.width - 8)}px`;
+    menu.style.top = `${Math.min(e.clientY, innerHeight - r.height - 8)}px`;
+  };
+  dlg.addEventListener('click', e => { if (menu && !menu.contains(e.target)) closeMenu(); }, true);
+  dlg.addEventListener('keydown', e => { if (e.key === 'Escape' && menu) { e.preventDefault(); closeMenu(); } });
+  const tile = (url, label, path = '') => {
+    const btn = h('button', { type: 'button', title: label || '', onclick: () => choose(url) },
+      h('img', { src: asset(url), alt: label || '', loading: 'lazy' }));
+    btn.addEventListener('contextmenu', e => openMenu(e, btn, url, path));
+    return btn;
+  };
   body.append(h('p', { class: 'eyebrow' }, 'In use'),
     used.size ? h('div', { class: 'picker-grid' }, [...used.values()].map(v => tile(v.url, v.label))) : h('p', { class: 'muted' }, 'No logos yet.'));
   const older = h('div', {}, h('div', { class: 'loading' }, loaderEl(), 'Loading uploaded logos…'));
-  body.append(h('p', { class: 'eyebrow' }, 'Uploaded before'), older);
+  body.append(h('p', { class: 'eyebrow' }, 'Uploaded before'), older, h('p', { class: 'muted small-note' }, 'Right-click a logo (long press on a phone) to delete it.'));
   dlg.append(h('div', { class: 'picker-head' }, h('h2', {}, 'Logo gallery'), iconBtn('close', 'Close', () => dlg.close())), body);
   dlg.addEventListener('close', () => dlg.remove());
   document.body.append(dlg);
@@ -708,10 +741,10 @@ function logoGallery(onPick) {
   Promise.all(LOGO_FOLDERS.map(async folder => {
     const { data, error } = await sb.storage.from(BUCKET).list(folder, { limit: 1000, sortBy: { column: 'created_at', order: 'desc' } });
     if (error) throw new Error(error.message);
-    return (data || []).filter(f => /-display\.webp$/.test(f.name)).map(f => sb.storage.from(BUCKET).getPublicUrl(`${folder}/${f.name}`).data.publicUrl);
+    return (data || []).filter(f => /-display\.webp$/.test(f.name)).map(f => ({ path: `${folder}/${f.name}`, url: sb.storage.from(BUCKET).getPublicUrl(`${folder}/${f.name}`).data.publicUrl }));
   })).then(lists => {
-    const urls = lists.flat().filter(u => !used.has(asset(u)));
-    older.replaceChildren(urls.length ? h('div', { class: 'picker-grid' }, urls.map(u => tile(u, ''))) : h('p', { class: 'muted' }, 'Nothing else uploaded.'));
+    const files = lists.flat().filter(f => !used.has(asset(f.url)));
+    older.replaceChildren(files.length ? h('div', { class: 'picker-grid' }, files.map(f => tile(f.url, '', f.path))) : h('p', { class: 'muted' }, 'Nothing else uploaded.'));
   }).catch(err => older.replaceChildren(h('p', { class: 'muted' }, `Uploaded logos could not load: ${err.message}`)));
 }
 

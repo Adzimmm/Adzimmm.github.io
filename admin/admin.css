@@ -728,3 +728,11 @@ img.mark{display:block;padding:0;background:none;border-radius:10px;object-fit:c
   .list-row>.list-fields{order:3;flex:1 1 100%}
   .list-row .row-tools,.list-row .list-side{margin-left:auto}
 }
+/* Logo gallery: right-click menu */
+.ctx-menu{position:fixed;z-index:20;display:grid;gap:4px;min-width:170px;max-width:230px;padding:6px;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.ctx-menu button{display:flex;align-items:center;gap:8px;padding:8px 10px;border:0;border-radius:8px;background:none;color:var(--text);font:inherit;font-size:14px;cursor:pointer;text-align:left}
+.ctx-menu button.danger{color:#ef5a5a}
+.ctx-menu button:hover:not(:disabled){background:rgba(239,90,90,.12)}
+.ctx-menu button:disabled{opacity:.45;cursor:not-allowed}
+.ctx-menu small{padding:0 10px 4px;color:var(--muted);font-size:12px}
+.small-note{font-size:12.5px;margin-top:4px}
