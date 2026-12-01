@@ -1119,7 +1119,8 @@ html[data-motion="on"] .gallery-row{animation:rise .45s var(--ease) both}
 [data-theme="light"] .chat{background:color-mix(in srgb,#fff 92%,transparent);box-shadow:0 30px 70px rgba(48,32,62,.18)}
 .chat-head{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;border-bottom:1px solid var(--line)}
 .chat-avatar{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--surface-active);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent-purple) 55%,transparent)}
-.chat-avatar-letter{display:grid;place-items:center;color:var(--accent-purple);font:700 18px/1 var(--font-display)}
+.chat-avatar-letter{display:grid;place-items:center;padding-bottom:3px;border-radius:12px;background:var(--accent-purple);color:#16111f;box-shadow:none;font:700 24px/1 var(--font-display)}
+[data-theme="light"] .chat-avatar-letter{color:#fff}
 .chat-who{flex:1;min-width:0}
 .chat-title{font-size:16px;line-height:1.25}
 .chat-sub{margin:0;font-size:12.5px;line-height:1.35;color:var(--text-muted)}

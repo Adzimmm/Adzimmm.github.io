@@ -77,7 +77,7 @@ window.SITE = {
   resume: { dialogTitle: 'Adzim — Resume', download: 'Download PDF', pdfName: 'Resume ADZIM.pdf' },
   // The chatbox that opens when a visitor presses Enter in the hero search (chat.js).
   chat: {
-    avatar: 'assets/chat/avatar.webp', // square crop of the About portrait
+    avatar: '', // empty = the site's "a" mark, like the favicon; or an image path
     title: 'Ask Adzim',
     subtitle: 'Quick answers about my work',
     greeting: 'Hi! Ask me about my work, skills, studies or how to reach me.',

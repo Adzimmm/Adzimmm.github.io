@@ -366,8 +366,8 @@
 
   function build() {
     const t = copy();
-    // Chat picture: site.chat.avatar (a square crop of the About portrait), else the resume photo.
-    const photo = (ctx.site.chat && ctx.site.chat.avatar) || (ctx.resume && ctx.resume.photo);
+    // Chat picture: the site's "a" mark, like the favicon. site.chat.avatar can name an image instead.
+    const photo = ctx.site.chat && ctx.site.chat.avatar;
     const letter = `<span class="chat-avatar chat-avatar-letter" aria-hidden="true">${esc(String((ctx.site.brand && ctx.site.brand.name) || 'a').charAt(0))}</span>`;
     panel = document.createElement('section');
     panel.className = 'chat';
