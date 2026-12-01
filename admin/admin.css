@@ -715,3 +715,16 @@ img.mark{display:block;padding:0;background:none;border-radius:10px;object-fit:c
 .gsym-prev{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface-2);font-size:24px;color:var(--text)}
 .gsym-prev.empty{color:var(--faint)}
 .folder-sym{display:block;font-size:20px;line-height:1;width:1em;height:1em;overflow:hidden}
+
+/* Tidy-up: nothing spills out of its card (logo rows wrap, wider fields, jump links wrap) */
+.logo-box{flex-wrap:wrap;gap:8px;cursor:auto}
+.logo-pair{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.list-fields{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.list-row{min-width:0}
+.jump{flex-wrap:wrap;overflow-x:visible}
+.logo-gallery .picker-grid img{aspect-ratio:3/2}
+@media (max-width:900px){
+  .list-row{flex-wrap:wrap}
+  .list-row>.list-fields{order:3;flex:1 1 100%}
+  .list-row .row-tools,.list-row .list-side{margin-left:auto}
+}

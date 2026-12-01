@@ -666,6 +666,55 @@ async function uploadImage(file, folder, alt) {
   return out;
 }
 
+// Logo gallery: every logo uploaded before, to reuse one without uploading it again.
+// "In use" comes from the saved content (Education, Experience, Awards, Software); "Uploaded before"
+// lists the display files in the logo folders of Storage, including logos no row uses any more.
+const LOGO_FOLDERS = ['education', 'experience', 'awards', 'software'];
+const imgSize = url => new Promise(resolve => {
+  const img = new Image();
+  img.onload = () => resolve({ width: img.naturalWidth, height: img.naturalHeight });
+  img.onerror = () => resolve({ width: 0, height: 0 });
+  img.src = asset(url);
+});
+function logoGallery(onPick) {
+  const used = new Map(); // url -> label
+  const r = state.docs.resume || {};
+  const add = (url, label) => { if (url && !used.has(asset(url))) used.set(asset(url), { url, label }); };
+  [...(r.education || []), ...(r.experience || []), ...(r.honors || []), r.current].filter(Boolean).forEach(it => {
+    add(it.logo, it.school || it.org || it.title);
+    add(it.logoDark, `${it.school || it.org || it.title || ''} (dark)`);
+  });
+  ((state.docs.site || {}).about?.software || []).forEach(sw => add(sw.logo, sw.name));
+
+  const dlg = h('dialog', { class: 'picker logo-gallery' });
+  const body = h('div', { class: 'picker-body' });
+  const choose = async url => {
+    dlg.close();
+    const size = await imgSize(url);
+    onPick({ url, ...size });
+  };
+  const tile = (url, label) => h('button', { type: 'button', title: label || '', onclick: () => choose(url) },
+    h('img', { src: asset(url), alt: label || '', loading: 'lazy' }));
+  body.append(h('p', { class: 'eyebrow' }, 'In use'),
+    used.size ? h('div', { class: 'picker-grid' }, [...used.values()].map(v => tile(v.url, v.label))) : h('p', { class: 'muted' }, 'No logos yet.'));
+  const older = h('div', {}, h('div', { class: 'loading' }, loaderEl(), 'Loading uploaded logos…'));
+  body.append(h('p', { class: 'eyebrow' }, 'Uploaded before'), older);
+  dlg.append(h('div', { class: 'picker-head' }, h('h2', {}, 'Logo gallery'), iconBtn('close', 'Close', () => dlg.close())), body);
+  dlg.addEventListener('close', () => dlg.remove());
+  document.body.append(dlg);
+  dlg.showModal();
+
+  if (DEMO) { older.replaceChildren(h('p', { class: 'muted' }, 'Storage is not read in demo mode.')); return; }
+  Promise.all(LOGO_FOLDERS.map(async folder => {
+    const { data, error } = await sb.storage.from(BUCKET).list(folder, { limit: 1000, sortBy: { column: 'created_at', order: 'desc' } });
+    if (error) throw new Error(error.message);
+    return (data || []).filter(f => /-display\.webp$/.test(f.name)).map(f => sb.storage.from(BUCKET).getPublicUrl(`${folder}/${f.name}`).data.publicUrl);
+  })).then(lists => {
+    const urls = lists.flat().filter(u => !used.has(asset(u)));
+    older.replaceChildren(urls.length ? h('div', { class: 'picker-grid' }, urls.map(u => tile(u, ''))) : h('p', { class: 'muted' }, 'Nothing else uploaded.'));
+  }).catch(err => older.replaceChildren(h('p', { class: 'muted' }, `Uploaded logos could not load: ${err.message}`)));
+}
+
 // Videos: the file is uploaded as it is (no re-encoding); a frame near the start becomes the poster,
 // stored in src/display/thumb like an image so every image-only place keeps working.
 const VIDEO_MAX_MB = 50; // Supabase free plan: 50 MB per stored file
@@ -1073,7 +1122,11 @@ function renderText() {
     });
     return h('div', { class: 'field sw-logo-field' }, h('span', {}, 'Logo'),
       h('span', { class: 'sw-logo-box' }, h('span', { class: 'sw-logo-stage' }, preview, empty),
-        h('label', { class: 'btn ghost small' }, ico('upload'), label, input), remove));
+        h('label', { class: 'btn ghost small' }, ico('upload'), label, input),
+        h('button', { class: 'btn ghost small', type: 'button', title: 'Choose a logo uploaded before', onclick: e => {
+          e.preventDefault();
+          logoGallery(a => { item.logo = a.url; preview.src = asset(a.url); show(true); markDirty(d); toast('Logo chosen. Click Save.'); });
+        } }, ico('image'), 'Gallery'), remove));
   };
   const cards = [
     colorsCard(s, d),
@@ -2090,8 +2143,19 @@ function renderResume() {
       } catch (err) { toast(err.message, true); }
       input.value = '';
     });
+    const gallery = h('button', { class: 'btn ghost small', type: 'button', title: 'Choose a logo uploaded before', onclick: e => {
+      e.preventDefault();
+      logoGallery(a => {
+        item[key] = a.url;
+        if ((key === 'logo' || !item.logoW) && a.width) { item.logoW = a.width; item.logoH = a.height; }
+        preview.src = asset(a.url);
+        show(true);
+        markDirty(d);
+        toast('Logo chosen. Click Save.');
+      });
+    } }, ico('image'), 'Gallery');
     return h('div', { class: `field logo-field logo-${key === 'logoDark' ? 'dark' : 'light'}` }, h('span', {}, label),
-      h('span', { class: 'logo-box' }, h('span', { class: 'logo-stage' }, preview, empty), pick, remove));
+      h('span', { class: 'logo-box' }, h('span', { class: 'logo-stage' }, preview, empty), pick, gallery, remove));
   };
   // The white outline in dark mode is a switch per item (default: on when there is no dark-mode logo).
   const logoPicker = (folder, altKey, removable) => item => {
@@ -2304,6 +2368,9 @@ function moveSideGlider() {
   sideGlider.classList.toggle('on', on);
   if (!on) return;
   Object.assign(sideGlider.style, { width: `${b.offsetWidth}px`, height: `${b.offsetHeight}px`, transform: `translate(${b.offsetLeft}px, ${b.offsetTop}px)` });
+  // Phones: the menu is one scrolling row, so bring the current tab into view.
+  const nav = $('#side-nav');
+  if (nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
 }
 new ResizeObserver(moveSideGlider).observe($('#side-nav'));
 
