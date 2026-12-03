@@ -2203,7 +2203,44 @@ function renderResume() {
   const expLogoField = logoPicker('experience', 'org', true);
   const awardLogoField = logoPicker('awards', 'org', true);
   const current = r.current || (r.current = { role: '', org: '', date: '', start: '', points: [] });
+  // Resume PDF: the file behind "Download PDF" on the site. Uploaded to Storage (resume/), the link is saved in resume.pdf.
+  const pdfCard = () => {
+    const cur = r.pdf || 'resume.pdf';
+    const when = r.pdfUpdated ? new Date(r.pdfUpdated).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+    const info = h('p', { class: 'muted' }, r.pdfUpdated ? `Uploaded ${when}.` : 'Using the PDF that ships with the site (resume.pdf).');
+    const open = h('a', { class: 'btn ghost small', href: asset(cur), target: '_blank', rel: 'noopener' }, ico('external'), 'Open current PDF');
+    const input = h('input', { type: 'file', accept: 'application/pdf,.pdf' });
+    const label = h('span', {}, 'Upload new resume');
+    input.addEventListener('change', async () => {
+      const f = input.files[0];
+      input.value = '';
+      if (!f) return;
+      if (!/pdf$/i.test(f.type) && !/\.pdf$/i.test(f.name)) return toast('Choose a PDF file.', true);
+      if (f.size > 50 * 1048576) return toast('The PDF is over 50 MB.', true);
+      label.textContent = 'Uploading…';
+      try {
+        let url;
+        if (DEMO) url = URL.createObjectURL(f);
+        else {
+          const path = `resume/${Date.now().toString(36)}-${slug(f.name.replace(/\.pdf$/i, '')) || 'resume'}.pdf`;
+          const { error } = await sb.storage.from(BUCKET).upload(path, f, { contentType: 'application/pdf', upsert: false, cacheControl: '31536000' });
+          if (error) throw new Error(error.message);
+          url = sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+        }
+        r.pdf = url;
+        r.pdfUpdated = new Date().toISOString();
+        markDirty(d);
+        showTab('resume');
+        toast('Resume uploaded. Click Save.');
+      } catch (err) { toast(err.message, true); label.textContent = 'Upload new resume'; }
+    });
+    return card('Resume PDF', 'The file visitors get from "Download PDF" in the Resume window.',
+      info,
+      h('div', { class: 'row-btns' }, h('label', { class: 'btn small' }, ico('upload'), label, input), open),
+      h('p', { class: 'muted small-note' }, 'The Resume preview text is not read from the PDF: change it in the cards below.'));
+  };
   return [
+    pdfCard(),
     card('Education', 'School cards with logos. Ordered oldest to newest.',
       listEditor(r.education, d, [
         { key: 'school', label: 'School' }, { key: 'award', label: 'Program' }, { key: 'cgpa', label: 'CGPA' },

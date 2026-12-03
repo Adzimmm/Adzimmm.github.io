@@ -759,7 +759,25 @@
     }
 
     renderSocials(t.contact);
-    $('.resume-download').setAttribute('download', t.resume.pdfName);
+    const dl = $('.resume-download');
+    dl.setAttribute('download', t.resume.pdfName);
+    // The PDF uploaded in the admin (resume.pdf in the "resume" row); resume.pdf in dist/ otherwise.
+    const pdf = window.RESUME && window.RESUME.pdf;
+    if (pdf) dl.href = pdf;
+    if (!dl.dataset.bound) {
+      dl.dataset.bound = '1';
+      // "download" is ignored for another origin (Supabase Storage): fetch the file so it keeps its name.
+      dl.addEventListener('click', e => {
+        if (new URL(dl.href, location.href).origin === location.origin) return;
+        e.preventDefault();
+        fetch(dl.href).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(b => {
+          const u = URL.createObjectURL(b);
+          const a = Object.assign(document.createElement('a'), { href: u, download: dl.getAttribute('download') || 'Resume.pdf' });
+          document.body.append(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(u), 4000);
+        }).catch(() => window.open(dl.href, '_blank', 'noopener'));
+      });
+    }
   }
 
   /* ---------- Contact: social media icons (list edited in the admin, contact.socials) ---------- */

@@ -736,3 +736,4 @@ img.mark{display:block;padding:0;background:none;border-radius:10px;object-fit:c
 .ctx-menu button:disabled{opacity:.45;cursor:not-allowed}
 .ctx-menu small{padding:0 10px 4px;color:var(--muted);font-size:12px}
 .small-note{font-size:12.5px;margin-top:4px}
+.row-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
