@@ -411,6 +411,34 @@
       "title": "Videos",
       "images": [
        {
+        "alt": "Portable SSD",
+        "src": "assets/portfolio/internship/videos/portable-ssd-poster-full.webp",
+        "dark": false,
+        "full": "https://drive.google.com/file/d/17tY_ht3zvQQxQBPLSmJ4BWH9ZG-ZvyAq/view",
+        "thumb": "assets/portfolio/internship/videos/portable-ssd-poster-thumb.webp",
+        "video": "assets/portfolio/internship/videos/portable-ssd.mp4",
+        "width": 1080,
+        "height": 1920,
+        "opaque": true,
+        "display": "assets/portfolio/internship/videos/portable-ssd-poster-display.webp",
+        "duration": 15,
+        "fullDuration": 79.3
+       },
+       {
+        "alt": "Action Cam",
+        "src": "assets/portfolio/internship/videos/action-cam-poster-full.webp",
+        "dark": false,
+        "full": "https://drive.google.com/file/d/1v-y_61MkxiWiKfozUHIqpASdvJoI77hO/view",
+        "thumb": "assets/portfolio/internship/videos/action-cam-poster-thumb.webp",
+        "video": "assets/portfolio/internship/videos/action-cam.mp4",
+        "width": 1080,
+        "height": 1920,
+        "opaque": true,
+        "display": "assets/portfolio/internship/videos/action-cam-poster-display.webp",
+        "duration": 15,
+        "fullDuration": 66.5
+       },
+       {
         "alt": "Chipset",
         "src": "assets/portfolio/internship/videos/chipset-poster-full.webp",
         "dark": false,
@@ -4171,7 +4199,7 @@
     ]
    }
   ],
-  "updated_at": "2026-11-27T08:19:41.712+00:00"
+  "updated_at": "2026-11-30T06:03:10.732063+00:00"
  },
  {
   "key": "preview",
@@ -4227,20 +4255,6 @@
     },
     {
      "dark": {
-      "alt": "Minggu Suai Kenal & International Orientation Week \u2014 visual 2",
-      "thumb": "assets/portfolio/logo-folio/cutouts/preview-image32.webp",
-      "width": 400,
-      "height": 213
-     },
-     "light": {
-      "alt": "Minggu Suai Kenal & International Orientation Week \u2014 visual 1",
-      "thumb": "assets/portfolio/logo-folio/cutouts/preview-image31.webp",
-      "width": 400,
-      "height": 214
-     }
-    },
-    {
-     "dark": {
       "alt": "Minggu Suai Kenal & International Orientation Week \u2014 visual 4",
       "thumb": "assets/portfolio/logo-folio/cutouts/preview-image34.webp",
       "width": 400,
@@ -4251,6 +4265,22 @@
       "thumb": "assets/portfolio/logo-folio/cutouts/preview-image33.webp",
       "width": 400,
       "height": 254
+     }
+    },
+    {
+     "light": {
+      "alt": "TANYA WISER",
+      "thumb": "https://kizpexgoqssuxoclpozy.supabase.co/storage/v1/object/public/portfolio/internship/logo-design/mwymfagg-group-34-thumb.webp",
+      "width": 1280,
+      "height": 906
+     }
+    },
+    {
+     "light": {
+      "alt": "WISER DEALS",
+      "thumb": "https://kizpexgoqssuxoclpozy.supabase.co/storage/v1/object/public/portfolio/internship/logo-design/mwymg01l-wiser-deals-thumb.webp",
+      "width": 2400,
+      "height": 2349
      }
     }
    ],
@@ -4360,26 +4390,14 @@
      "height": 400
     },
     {
-     "alt": "Campus campaigns & events \u2014 visual 3",
-     "thumb": "assets/portfolio/social-media/cutouts/preview-image128.webp",
-     "width": 320,
-     "height": 400
-    },
-    {
-     "alt": "MPP SMMTC \u2014 announcements & Ramadan \u2014 visual 2",
-     "thumb": "assets/portfolio/social-media/cutouts/preview-image77.webp",
-     "width": 320,
-     "height": 400
-    },
-    {
-     "alt": "MPP SMMTC \u2014 announcements & Ramadan \u2014 visual 4",
-     "thumb": "assets/portfolio/social-media/cutouts/preview-image79.webp",
-     "width": 320,
-     "height": 400
+     "alt": "Silat \u2014 posters & greetings \u2014 visual 2",
+     "thumb": "assets/portfolio/social-media/image104-thumb.webp",
+     "width": 1620,
+     "height": 2160
     }
    ]
   },
-  "updated_at": "2026-11-20T02:18:12.396+00:00"
+  "updated_at": "2026-11-30T06:35:02.3+00:00"
  },
  {
   "key": "resume",
@@ -4419,29 +4437,17 @@
     {
      "org": "Universiti Utara Malaysia (UUM)",
      "date": "June 2026",
-     "logo": "https://kizpexgoqssuxoclpozy.supabase.co/storage/v1/object/public/portfolio/awards/mwypuh53-logo-uum-display.webp",
-     "logoH": 1006,
-     "logoW": 2400,
+     "logo": "assets/uum-light-sm.webp",
+     "logoH": 268,
+     "logoW": 640,
      "start": "2026-06",
      "title": "Silver Award, Multimedia Innovation Exhibition & Competition 2025",
      "points": [
       "Developed Nextgen-Finance, a web application designed to educate youth about basic finance literacy.",
       "Utilized flutter to build an intuitive user interface and integrate real-time data analytics, ensuring a seamless user experience."
      ],
-     "logoDark": "https://kizpexgoqssuxoclpozy.supabase.co/storage/v1/object/public/portfolio/awards/mwypul4a-logo-uum-white-display.webp",
+     "logoDark": "assets/uum-dark-sm.webp",
      "logoOutline": false
-    },
-    {
-     "org": "Persatuan Seni Silat Cekak Malaysia (PSSCM)",
-     "date": "June 2019",
-     "logo": "https://kizpexgoqssuxoclpozy.supabase.co/storage/v1/object/public/portfolio/awards/mwypuxe4-lambang4-display.webp",
-     "logoH": 803,
-     "logoW": 808,
-     "start": "2019-06",
-     "title": "Ujian Sijil Rendah (USR) Seni Silat Cekak Malaysia",
-     "points": [
-      "Successfully completing the foundational syllabus and physical assessments of Seni Silat Cekak Malaysia."
-     ]
     }
    ],
    "current": {
@@ -4451,11 +4457,11 @@
     "role": "Internship",
     "logoH": 353,
     "logoW": 2400,
-    "start": "2026-09",
+    "start": "",
     "points": [],
     "logoDark": "https://kizpexgoqssuxoclpozy.supabase.co/storage/v1/object/public/portfolio/experience/mwrbsk2f-wiser-logo-w-display.webp"
    },
-   "linkedin": "https://www.linkedin.com/in/ahmad-zaid-adzim",
+   "linkedin": "https://adzimmm.github.io",
    "location": "Kuala Lumpur, Malaysia",
    "education": [
     {
@@ -4504,8 +4510,8 @@
    ],
    "technical": [
     {
-     "name": "Microsoft Office",
-     "text": "Word: Excellence | PowerPoint: Intermediate | Excel: Intermediate | Teams: Basic"
+     "name": "Microsoft Office Suite",
+     "text": "Excellent"
     },
     {
      "name": "Adobe Creative Suite",
@@ -4513,7 +4519,7 @@
     },
     {
      "name": "AI & Emerging tools",
-     "text": "Claude: Intermediate | ChatGPT: Intermediate | Gemini : Advance"
+     "text": "Claude: Advance | ChatGPT: Advance"
     },
     {
      "name": "Canva",
@@ -4524,24 +4530,12 @@
      "text": "Excellence"
     },
     {
-     "name": "Cisco Webex",
-     "text": "Excellence"
-    },
-    {
      "name": "Affinity Studio",
      "text": "Intermediate"
     },
     {
      "name": "Figma",
-     "text": "Intermediate"
-    },
-    {
-     "name": "Firebase",
-     "text": "Intermediate"
-    },
-    {
-     "name": "Antigravity",
-     "text": "Intermediate"
+     "text": "Excellent"
     },
     {
      "name": "VSCode",
@@ -4549,14 +4543,6 @@
     },
     {
      "name": "DaVinci Resolve",
-     "text": "Intermediate"
-    },
-    {
-     "name": "Open Broadcaster Software (OBS)",
-     "text": "Intermediate"
-    },
-    {
-     "name": "Roblox Studio",
      "text": "Basic"
     },
     {
@@ -4569,6 +4555,21 @@
     }
    ],
    "experience": [
+    {
+     "org": "Wiser MY Sdn Bhd, Cyberjaya",
+     "date": "Sept 2026 - Jan 2027",
+     "logo": "https://kizpexgoqssuxoclpozy.supabase.co/storage/v1/object/public/portfolio/experience/mwrbsfrk-wiser-logo-blk-display.webp",
+     "role": "Internship (Degree)",
+     "logoH": 353,
+     "logoW": 2400,
+     "start": "2026-09",
+     "points": [
+      "Produced digital content, including promotional videos, social media graphics and marketing materials.",
+      "Developed AI-powered video editing workflows and explored creative AI tools for content production.",
+      "Designed visual assets, presentations and digital projects using tools such as Figma, Canva and Adobe Creative Suite."
+     ],
+     "logoDark": "https://kizpexgoqssuxoclpozy.supabase.co/storage/v1/object/public/portfolio/experience/mwrbsk2f-wiser-logo-w-display.webp"
+    },
     {
      "org": "Darulaman Media & Events Sdn Bhd, Alor Setar",
      "date": "Mar 2021 - Jul 2021",
@@ -4625,44 +4626,20 @@
     {
      "org": "Universiti Utara Malaysia (UUM)",
      "date": "Oct 2023 - Oct 2024",
-     "logo": "https://kizpexgoqssuxoclpozy.supabase.co/storage/v1/object/public/portfolio/experience/mwyq1190-logo-uum-display.webp",
+     "logo": "assets/uum-light-sm.webp",
      "role": "Vice Exco Multimedia, Multimedia Club 24/25",
-     "logoH": 1006,
-     "logoW": 2400,
+     "logoH": 268,
+     "logoW": 640,
      "start": "2023-10",
      "points": [
       "Creative and detail-oriented Vice Exco of Multimedia, experienced in managing end-to-end creative workflows. Adept at juggling ad-hoc design tasks, team management, and delivering impactful digital assets under tight deadlines."
      ],
-     "logoDark": "https://kizpexgoqssuxoclpozy.supabase.co/storage/v1/object/public/portfolio/experience/mwyq13c9-logo-uum-white-display.webp"
-    },
-    {
-     "org": "Student Representative Council, Universiti Utara Malaysia (UUM)",
-     "date": "21 Sept 2025",
-     "logo": "https://kizpexgoqssuxoclpozy.supabase.co/storage/v1/object/public/portfolio/experience/mwyq1dg2-mpp-uum-logo-display.webp",
-     "role": "Treasurer, ASEAN Disability Roundtable 2025",
-     "logoH": 592,
-     "logoW": 2400,
-     "start": "2025-09",
-     "points": [
-      "Managed the comprehensive event budget for an ASEAN-level disability inclusion forum and roundtable, facilitating the participation of 75+ stakeholders from universities, NGOs, government agencies, and international organisations."
-     ]
-    },
-    {
-     "org": "Persatuan Seni Silat Cekak Malaysia, Cawangan Kedah",
-     "date": "Aug 2023 - Present",
-     "logo": "https://kizpexgoqssuxoclpozy.supabase.co/storage/v1/object/public/portfolio/experience/mwypp20x-lambang4-display.webp",
-     "role": "Assistant Instructor Seni Silat Cekak Malaysia",
-     "logoH": 803,
-     "logoW": 808,
-     "start": "2023-08",
-     "points": [
-      "Assisted senior instructors in conducting weekly self-defense training sessions, mentoring university students in the syllabus of Seni Silat Cekak Malaysia."
-     ]
+     "logoDark": "assets/uum-dark-sm.webp"
     },
     {
      "org": "Persatuan Seni Silat Cekak Malaysia, Cawangan Kedah",
      "date": "May 2022 - Aug 2023",
-     "logo": "https://kizpexgoqssuxoclpozy.supabase.co/storage/v1/object/public/portfolio/experience/mwyppdby-lambang4-display.webp",
+     "logo": "https://kizpexgoqssuxoclpozy.supabase.co/storage/v1/object/public/portfolio/experience/mwypp20x-lambang4-display.webp",
      "role": "Unit Multimedia, Jabatan Penerangan",
      "logoH": 803,
      "logoW": 808,
@@ -4682,6 +4659,11 @@
      "name": "Aeni Zuhana Saidin",
      "email": "aeni@uum.edu.my",
      "title": "Multimedia Lecturer, School of Multimedia Technology and Communication (SMMTC), UUM"
+    },
+    {
+     "name": "Mohamad Afiq bin Abdul Ghani",
+     "email": "afiq@wiser.my",
+     "title": "Head of Department Video Production, Wiser MY Sdn Bhd"
     }
    ],
    "softSkills": [
@@ -4696,25 +4678,71 @@
     {
      "name": "Leadership",
      "text": "Facilitated subordinates in executing respective roles and addresses issues by using critical thinking and problem-solving skills to create a conducive working practice."
-    },
-    {
-     "name": "Project Management",
-     "text": "Organized training, recruitment, and ensuring smooth productions."
     }
    ],
-   "availability": "Availability: 21 September 2026 - 21 January 2027 (4 months internship)",
-   "linkedinLabel": "www.linkedin.com/in/ahmad-zaid-adzim"
+   "availability": "Available for work from February 2027",
+   "linkedinLabel": "https://adzimmm.github.io"
   },
-  "updated_at": "2026-11-27T08:37:36.722+00:00"
+  "updated_at": "2026-12-03T01:29:35.04793+00:00"
  },
  {
   "key": "site",
   "data": {
    "faq": [
     {
-     "a": "",
-     "q": "Awak single tak",
-     "keywords": ""
+     "a": "Let's keep it professional \ud83d\ude04 Ask me about my design work, skills or projects instead!",
+     "q": "Are you single?",
+     "keywords": "single, girlfriend, boyfriend, married, kahwin, awek, pakwe, awak single tak"
+    },
+    {
+     "a": "My digital internship logbook is on Medium:\nhttps://medium.com/@ahmadzaidadzim11",
+     "q": "Where can I read your internship logbook?",
+     "keywords": "logbook, log book, internship journal, journal, latihan industri, medium, blog"
+    },
+    {
+     "a": "I'm 25 years old.",
+     "q": "How old are you?",
+     "keywords": "age, umur, berapa tahun, old, how old"
+    },
+    {
+     "a": "I designed and built this website myself. It's hosted on **GitHub Pages**, with **Supabase** as the database.",
+     "q": "How did you build this portfolio website?",
+     "keywords": "build, built, website, web, laman, hosting, github, supabase, develop, made, buat website, website ni guna apa, tech stack, platform"
+    },
+    {
+     "a": "Yes! I play Minecraft in my free time.",
+     "q": "Do you play Minecraft?",
+     "keywords": "minecraft, games, gaming, main game, hobby"
+    },
+    {
+     "a": "Yes, I edit YouTube videos and Shorts. See **Internship \u2192 Videos** in my Projects for previews, each with a link to the full video.",
+     "q": "Do you make YouTube videos?",
+     "keywords": "youtube, video, videos, shorts, editing, video editing, reels, tiktok"
+    },
+    {
+     "a": "Yes. I've been a **freelance graphic designer** since 2021. Email me with what you need and your timeline, and I'll reply myself.",
+     "q": "Are you open to freelance work?",
+     "keywords": "freelance, hire, commission, project, client, upah, tempah, side job"
+    },
+    {
+     "a": "I'm happy to talk about it. Email me with the role and location, and we can discuss.",
+     "q": "Are you open to relocating or remote work?",
+     "keywords": "relocate, relocation, remote, work from home, wfh, move, pindah, location, hybrid"
+    },
+    {
+     "a": "I interned at **Wiser MY Sdn Bhd**, Cyberjaya (Sept 2026 \u2013 Jan 2027). I made vertical and horizontal YouTube thumbnails, edited product videos, designed logos and Instagram posts. See the **Internship** collection in Projects.",
+     "q": "What did you do during your internship?",
+     "keywords": "internship, intern, wiser, wiser my, praktikal, latihan industri, industrial training"
+    },
+    {
+     "a": "It depends on the project. Email me the details and I'll give you a timeline.",
+     "q": "How long does a design or video edit take?",
+     "keywords": "how long, turnaround, timeline, deadline, berapa lama, duration, fast"
+    },
+    {
+     "a": "I'm available for work from **February 2027**.",
+     "q": "When are you available to start work?",
+     "keywords": "available, availability, start, start work, when, bila, kerja, full time, job"
     }
    ],
    "nav": {
@@ -4727,6 +4755,7 @@
    },
    "chat": {
     "title": "Ask Adzim",
+    "avatar": "",
     "fallback": "I don't have an answer for that yet. Try one of these, or email me and I'll reply myself.",
     "greeting": "Hi! Ask me about my work, skills, studies or how to reach me.",
     "subtitle": "Quick answers about my work",
@@ -4753,7 +4782,7 @@
       "site/favicon-mwxdszdn-apple.png"
      ]
     },
-    "description": "Adzim's portfolio : My personal portfolio of my career"
+    "description": "Adzim's portfolio - My personal portfolio of my career"
    },
    "about": {
     "body": "My full name is Ahmad Zaid Adzim bin Abdul Rahim. Passionate about learning, with a strong affinity for minimalist aesthetics and visual communication. Constantly creative and evolving to turn complex ideas into clean, impactful digital experiences.",
@@ -4777,7 +4806,7 @@
      "Photography"
     ],
     "backdrop": {
-     "type": "shader",
+     "type": "animated",
      "colors": [
       "#94e3fe",
       "#53d5fd",
@@ -4788,36 +4817,54 @@
     },
     "software": [
      {
+      "logo": "https://kizpexgoqssuxoclpozy.supabase.co/storage/v1/object/public/portfolio/software/mx2wumsl-adobe-photoshop-cc-icon-svg-display.webp",
       "name": "Adobe Photoshop",
       "level": 3
      },
      {
+      "logo": "https://kizpexgoqssuxoclpozy.supabase.co/storage/v1/object/public/portfolio/software/mx2wuqou-adobe-illustrator-cc-icon-svg-display.webp",
       "name": "Adobe Illustrator",
       "level": 3
      },
      {
+      "logo": "https://kizpexgoqssuxoclpozy.supabase.co/storage/v1/object/public/portfolio/software/mx2wutz6-adobe-indesign-cc-icon-svg-display.webp",
       "name": "Adobe InDesign",
       "level": 3
      },
      {
+      "logo": "https://kizpexgoqssuxoclpozy.supabase.co/storage/v1/object/public/portfolio/software/mx2wuwo6-adobe-premiere-pro-cc-icon-svg-display.webp",
+      "name": "Adobe Premiere Pro",
+      "level": 2
+     },
+     {
+      "logo": "https://kizpexgoqssuxoclpozy.supabase.co/storage/v1/object/public/portfolio/software/mx2wybbp-vecteezy-canva-icon-logo-symbol-32329175-display.webp",
       "name": "Canva",
       "level": 3
      },
      {
+      "logo": "https://kizpexgoqssuxoclpozy.supabase.co/storage/v1/object/public/portfolio/software/mx2wzsfr-capcut-icon-display.webp",
       "name": "CapCut",
       "level": 3
      },
      {
+      "logo": "https://kizpexgoqssuxoclpozy.supabase.co/storage/v1/object/public/portfolio/software/mx46tovb-group-52-display.webp",
       "name": "Figma",
       "level": 2
      },
      {
+      "logo": "https://kizpexgoqssuxoclpozy.supabase.co/storage/v1/object/public/portfolio/software/mx47aobp-davinci-resolve-studio-display.webp",
       "name": "DaVinci Resolve",
       "level": 2
      },
      {
-      "name": "Adobe Premiere Pro",
-      "level": 1
+      "logo": "https://kizpexgoqssuxoclpozy.supabase.co/storage/v1/object/public/portfolio/software/mx5yl8ae-electron-wiselab-display.webp",
+      "name": "Claude Code",
+      "level": 2
+     },
+     {
+      "logo": "https://kizpexgoqssuxoclpozy.supabase.co/storage/v1/object/public/portfolio/software/mx5ymxne-icon-chatgpt-display.webp",
+      "name": "Chatgpt Codex",
+      "level": 2
      }
     ],
     "cardTitle": "Hi, I'm Adzim.",
@@ -4851,7 +4898,7 @@
     "copyright": "\u00a9 2026 Adzim"
    },
    "resume": {
-    "pdfName": "Resume_ADZIM.pdf",
+    "pdfName": "AHMAD_ZAID_ADZIM_Resume.pdf",
     "download": "Download PDF",
     "dialogTitle": "Adzim's Resume"
    },
@@ -4888,7 +4935,7 @@
    },
    "projects": {
     "cta": "View gallery",
-    "sub": "Lorem Ipsum",
+    "sub": "Here my little project",
     "title": "Projects",
     "emptyText": "Try another keyword or view all categories.",
     "emptyTitle": "No work matches that.",
@@ -4903,6 +4950,6 @@
     "awardsTitle": "Awards & certificates"
    }
   },
-  "updated_at": "2026-11-27T04:19:20.511+00:00"
+  "updated_at": "2026-12-03T01:51:05.627445+00:00"
  }
 ]
