@@ -1727,3 +1727,6 @@ html.is-loading{overflow:hidden}
 html.is-loading .hero-copy>*{animation-play-state:paused}
 html.is-loading .pet{opacity:0}
 [data-motion="off"] .loader,[data-motion="off"] .loader *{animation:none!important;transition:none!important}
+
+/* Visuals cannot be dragged out, and a long press on a phone does not offer to save them (see app.js) */
+img,video{-webkit-user-drag:none;-webkit-touch-callout:none}

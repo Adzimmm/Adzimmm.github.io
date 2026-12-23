@@ -282,14 +282,31 @@ $('#discard').addEventListener('click', async () => {
 /* ---------- Images: shrink in the browser, upload to Storage ---------- */
 const SIZES = { full: 2400, display: 1600, thumb: 600 };
 
-async function toWebp(bitmap, max) {
+// Portfolio visuals carry the site address in the bottom right corner (large and medium sizes, not thumbnails).
+const WATERMARK = 'adzimmm.github.io';
+function drawWatermark(g, w, hgt) {
+  const size = Math.max(11, Math.round(Math.min(w, hgt) * 0.026));
+  g.save();
+  g.font = `700 ${size}px Helvetica, Arial, sans-serif`;
+  g.textAlign = 'right';
+  g.textBaseline = 'alphabetic';
+  g.shadowColor = 'rgba(20,20,20,.6)';
+  g.shadowBlur = Math.max(2, size / 5);
+  g.fillStyle = 'rgba(255,255,255,.78)';
+  g.fillText(WATERMARK, w - size * 0.9, hgt - size * 1.1);
+  g.restore();
+}
+
+async function toWebp(bitmap, max, mark = false) {
   const scale = Math.min(1, max / Math.max(bitmap.width, bitmap.height)); // never enlarge
   const w = Math.round(bitmap.width * scale);
   const hgt = Math.round(bitmap.height * scale);
   const canvas = document.createElement('canvas');
   canvas.width = w;
   canvas.height = hgt;
-  canvas.getContext('2d').drawImage(bitmap, 0, 0, w, hgt);
+  const g = canvas.getContext('2d');
+  g.drawImage(bitmap, 0, 0, w, hgt);
+  if (mark) drawWatermark(g, w, hgt);
   const blob = await new Promise(res => canvas.toBlob(res, 'image/webp', 0.86));
   return { blob, w, h: hgt };
 }
@@ -642,7 +659,7 @@ function faviconField(meta, doc) {
         status)));
 }
 
-async function uploadImage(file, folder, alt) {
+async function uploadImage(file, folder, alt, { mark = false } = {}) {
   const bitmap = await createImageBitmap(file);
   if (DEMO) { // nothing leaves this computer: the page shows the file itself until reload
     const url = URL.createObjectURL(file);
@@ -653,7 +670,7 @@ async function uploadImage(file, folder, alt) {
   const base = `${folder}/${Date.now().toString(36)}-${slug(file.name.replace(/\.[^.]+$/, ''))}`;
   const out = { alt, dark: false, storage: [] };
   for (const [name, max] of Object.entries(SIZES)) {
-    const { blob, w, h: hgt } = await toWebp(bitmap, max);
+    const { blob, w, h: hgt } = await toWebp(bitmap, max, mark && name !== 'thumb');
     const path = `${base}-${name}.webp`;
     const { error } = await sb.storage.from(BUCKET).upload(path, blob, { contentType: 'image/webp', upsert: false, cacheControl: '31536000' });
     if (error) throw new Error(error.message);
@@ -892,7 +909,7 @@ async function uploadVideo(original, folder, alt, onStatus = () => {}) {
   }
   onStatus(file === original ? `Uploading ${original.name} (${MB(file.size)})…` : `Uploading ${original.name}: ${MB(original.size)} → ${MB(file.size)}…`);
   const { poster, duration } = await videoPoster(file);
-  const a = await uploadImage(poster, folder, alt);
+  const a = await uploadImage(poster, folder, alt, { mark: true });
   a.duration = Math.round(duration * 10) / 10;
   if (choice.full) a.full = choice.full;
   if (choice.trim) a.fullDuration = choice.fullDuration;
@@ -1712,7 +1729,7 @@ function openFolderWizard() {
       for (const it of c.items) {
         statusText.textContent = `Uploading ${++n} of ${total}…`;
         try {
-          const a = await uploadImage(it.file, `${id}/${slug(name)}`, `${name} — visual ${section.images.length + 1}`);
+          const a = await uploadImage(it.file, `${id}/${slug(name)}`, `${name} — visual ${section.images.length + 1}`, { mark: true });
           a.dark = !!it.dark;
           a.opaque = !!it.opaque;
           section.images.push(a);
@@ -1947,7 +1964,7 @@ function collectionCard(p, s, si, rerender) {
       for (const [n, f] of files.entries()) {
         onFrac(n / files.length, n);
         const info = await analyseImage(f, { preview: false });
-        const c = await uploadImage(f, `${p.id}/${slug(s.title)}`, `${alt}, image ${from + n + 1}`);
+        const c = await uploadImage(f, `${p.id}/${slug(s.title)}`, `${alt}, image ${from + n + 1}`, { mark: true });
         c.dark = info.dark;
         c.opaque = info.opaque;
         cards.push(c);
@@ -2004,7 +2021,7 @@ function collectionCard(p, s, si, rerender) {
           a.opaque = true;
         } else {
           const info = await analyseImage(f, { preview: false });
-          a = await uploadImage(f, folder, alt);
+          a = await uploadImage(f, folder, alt, { mark: true });
           a.dark = info.dark;
           a.opaque = info.opaque;
         }

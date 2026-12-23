@@ -160,7 +160,7 @@
       </section>
       <div class="pv-zoom" role="dialog" aria-modal="true" aria-label="Visual at full size" hidden>
         <div class="pv-zoom-bg"></div>
-        <div class="pv-zoom-scroll"><img class="pv-zoom-img" alt="" draggable="false"><video class="pv-zoom-video" playsinline controls preload="metadata" hidden></video><div class="pv-zoom-fan" hidden></div></div>
+        <div class="pv-zoom-scroll"><img class="pv-zoom-img" alt="" draggable="false"><video class="pv-zoom-video" playsinline controls controlslist="nodownload" preload="metadata" hidden></video><div class="pv-zoom-fan" hidden></div></div>
         <div class="pv-zoom-spin ball-loader" aria-hidden="true">${LOADER}</div>
         <button class="pv-zoom-btn is-close" type="button" data-pv="zoom-close" aria-label="Close full size">${I.close}</button>
         <button class="pv-zoom-btn is-prev" type="button" data-pv="zoom-prev" aria-label="Previous visual">${I.prev}</button>
@@ -240,7 +240,7 @@
   const slideHtml = (it, i) => (isFan(it.a)
     ? `<div class="pv-slide" data-i="${i}"><div class="pv-frame is-fan${artClass(it.a)}" style="--a:${ratio(it.a).toFixed(4)};--nw:${it.a.width > 0 ? `${it.a.width}px` : 'none'}">${fanHtml(it.a, true)}</div></div>`
     : isVideo(it.a)
-    ? `<div class="pv-slide" data-i="${i}"><div class="pv-frame is-video is-${orient(it.a)}${artClass(it.a)}" style="--a:${ratio(it.a).toFixed(4)};--nw:${it.a.width > 0 ? `${it.a.width}px` : 'none'}"><video controls playsinline preload="${known(it.a) ? 'none' : 'metadata'}" poster="${esc(medium(it.a))}" src="${esc(it.a.video)}" aria-label="${esc(it.a.alt || it.s.title)}"></video>${FULL(it.a)}</div></div>`
+    ? `<div class="pv-slide" data-i="${i}"><div class="pv-frame is-video is-${orient(it.a)}${artClass(it.a)}" style="--a:${ratio(it.a).toFixed(4)};--nw:${it.a.width > 0 ? `${it.a.width}px` : 'none'}"><video controls controlslist="nodownload" playsinline preload="${known(it.a) ? 'none' : 'metadata'}" poster="${esc(medium(it.a))}" src="${esc(it.a.video)}" aria-label="${esc(it.a.alt || it.s.title)}"></video>${FULL(it.a)}</div></div>`
     : `<div class="pv-slide" data-i="${i}"><button type="button" class="pv-frame${artClass(it.a)}" data-zoom="${i}" style="--a:${ratio(it.a).toFixed(4)};--nw:${it.a.width > 0 ? `${it.a.width}px` : 'none'}" aria-label="${esc(it.a.alt || it.s.title)}. Open full size"><img src="${esc(medium(it.a))}"${dims(it.a)} alt="" loading="lazy" decoding="async" draggable="false"></button></div>`);
 
   const thumbHtml = (it, i) => `<button type="button" class="pv-thumb${it.a.dark && !isClear() ? ' dark-art' : ''}" data-go="${i}" style="--a:${ratio(it.a).toFixed(4)}" aria-label="Visual ${i + 1} of ${items.length}"><img src="${esc(small(it.a))}" alt="" loading="lazy" decoding="async" draggable="false">${isVideo(it.a) ? PLAY() : ''}${isFan(it.a) ? '<span class="pv-fan-badge" aria-hidden="true"></span>' : ''}</button>`;

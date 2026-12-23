@@ -1,6 +1,13 @@
 (() => {
   'use strict';
 
+  /* ---------- Portfolio visuals: no right-click menu, no dragging out ---------- */
+  // A deterrent only: files a page shows can always be saved some other way. Links keep their menu.
+  const isVisual = t => t instanceof Element && !t.closest('a[href], input, textarea')
+    && !!(t.closest('img, video, canvas') || t.closest('.pv-zoom, .pv-frame, .pv-fan-card') || t.closest('button')?.querySelector('img, video'));
+  document.addEventListener('contextmenu', e => { if (isVisual(e.target)) e.preventDefault(); });
+  document.addEventListener('dragstart', e => { if (e.target instanceof Element && e.target.matches('img, video')) e.preventDefault(); });
+
   /* ---------- Content: Supabase first, bundled files as fallback ---------- */
   // The admin page saves four JSON rows (site, portfolio, resume, preview) in Supabase.
   // Without a config, on error or after 2.5 s the bundled site-data.js / portfolio-data.js /
